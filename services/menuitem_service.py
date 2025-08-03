@@ -56,6 +56,7 @@ async def update_menuitem(id, name, description, price, is_set, category_id, set
         form.add_field("isSet", str(is_set))
         form.add_field("categoryId", category_id)
         count = 0
+        
         if is_set:
             for i in set_items:
                 form.add_field(f"setItems[{count}].includedItemId", i["includeItemId"])
@@ -79,6 +80,7 @@ async def update_menuitem(id, name, description, price, is_set, category_id, set
                 return 401
             res = await update_menuitem(id, name, description, price, is_set, category_id, set_items, image, user_id)
             return res 
+        print(await resp.text())
         return resp.status;
 
 async def delete_menuitem(id, user_id):
